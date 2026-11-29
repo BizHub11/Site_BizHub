@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import nodemailer from "nodemailer";
+import nodemailer, { type SendMailOptions } from "nodemailer";
 import { getPacote, siteConfig } from "@/config/site";
 import { recomendar, type Recomendacao } from "@/lib/diagnostico/recomendar";
 import { rotuloDe } from "@/lib/diagnostico/perguntas";
@@ -70,34 +70,47 @@ function html(l: LeadRegistrado) {
   return `<div style="font-family:Arial,sans-serif"><h2 style="color:#F07A12">Novo lead — ${TITULOS[l.tipo]}</h2><table>${rows}</table></div>`;
 }
 
+type Transporte = { sendMail: (msg: SendMailOptions) => Promise<unknown> };
+
+async function salvarArquivo(registro: LeadRegistrado, dir: string, sufixo = "") {
+  await mkdir(dir, { recursive: true });
+  const arquivo = path.join(dir, `${registro.recebidoEm.replace(/[:.]/g, "-")}-${registro.tipo}${sufixo}.json`);
+  await writeFile(arquivo, JSON.stringify(registro, null, 2), "utf8");
+  return arquivo;
+}
+
 export async function entregarLead(
   lead: Lead,
-  opts: { dir?: string } = {},
+  opts: { dir?: string; transporte?: Transporte } = {},
 ): Promise<{ via: "email" | "arquivo"; registro: LeadRegistrado }> {
   const registro = registrar(lead);
+  const dir = opts.dir ?? path.join(process.cwd(), "leads");
   const { GMAIL_USER, GMAIL_APP_PASSWORD, LEADS_TO } = process.env;
 
   if (GMAIL_USER && GMAIL_APP_PASSWORD) {
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD },
-    });
+    const transporter: Transporte =
+      opts.transporte ??
+      nodemailer.createTransport({ service: "gmail", auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD } });
     const quem = "nome" in registro && registro.nome ? registro.nome : registro.email;
-    await transporter.sendMail({
+    try {
+      await transporter.sendMail({
       from: `"Site BizHub" <${GMAIL_USER}>`,
       to: LEADS_TO || siteConfig.contato.email,
       replyTo: registro.email,
       subject: `[BizHub] Novo lead — ${TITULOS[registro.tipo]} — ${quem}`,
       text: linhas(registro).map(([k, v]) => `${k}: ${v}`).join("\n"),
       html: html(registro),
-    });
+      });
+    } catch (err) {
+      // Nenhum lead se perde: guarda uma cópia antes de reportar a falha.
+      const arquivo = await salvarArquivo(registro, dir, "-falha-email");
+      console.error(`[leads] e-mail falhou; cópia salva em ${arquivo}`);
+      throw err;
+    }
     return { via: "email", registro };
   }
 
-  const dir = opts.dir ?? path.join(process.cwd(), "leads");
-  await mkdir(dir, { recursive: true });
-  const arquivo = path.join(dir, `${registro.recebidoEm.replace(/[:.]/g, "-")}-${registro.tipo}.json`);
-  await writeFile(arquivo, JSON.stringify(registro, null, 2), "utf8");
+  const arquivo = await salvarArquivo(registro, dir);
   console.info(`[leads] ${TITULOS[registro.tipo]} salvo em ${arquivo}`);
   return { via: "arquivo", registro };
 }

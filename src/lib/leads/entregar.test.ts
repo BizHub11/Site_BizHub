@@ -77,6 +77,15 @@ describe("entregarLead", () => {
     expect(readdirSync(dir)).toHaveLength(1);
   });
 
+  it("se o e-mail falhar, guarda cópia em arquivo e propaga o erro", async () => {
+    process.env.GMAIL_USER = "x@exemplo.com";
+    process.env.GMAIL_APP_PASSWORD = "senha";
+    const lead = LeadSchema.parse(diagnostico) as Lead;
+    const falha = { sendMail: async () => { throw new Error("auth falhou"); } };
+    await expect(entregarLead(lead, { dir, transporte: falha })).rejects.toThrow("auth falhou");
+    expect(readdirSync(dir)).toHaveLength(1);
+  });
+
   it("arquivo do diagnóstico contém tipo e recomendação", async () => {
     const lead = LeadSchema.parse(diagnostico) as Lead;
     await entregarLead(lead, { dir });
