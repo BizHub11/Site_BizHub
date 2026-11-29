@@ -1,0 +1,90 @@
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { LeadSchema, type Lead } from "./schema";
+import { entregarLead } from "./entregar";
+
+const diagnostico = {
+  tipo: "diagnostico",
+  nome: "Maria Souza",
+  empresa: "Souza Alimentos",
+  email: "maria@souza.com.br",
+  whatsapp: "+55 11 99999-8888",
+  consentimento: true,
+  respostas: {
+    estagio: "seis-meses",
+    setor: "alimentacao",
+    faturamento: "2-5mi",
+    jaExporta: "nao",
+    produtoAdaptado: "parcial",
+    orcamento: "sim",
+    servicos: ["plano-negocios", "concierge"],
+  },
+} as const;
+
+function primeiroErro(input: unknown, campo: string) {
+  const r = LeadSchema.safeParse(input);
+  expect(r.success).toBe(false);
+  return r.error!.issues.find((i) => i.path.join(".") === campo)?.message;
+}
+
+describe("LeadSchema", () => {
+  it("aceita um diagnóstico válido", () => {
+    expect(LeadSchema.safeParse(diagnostico).success).toBe(true);
+  });
+  it("rejeita sem consentimento", () => {
+    expect(primeiroErro({ ...diagnostico, consentimento: false }, "consentimento")).toBe(
+      "É preciso aceitar a política de privacidade",
+    );
+  });
+  it("rejeita e-mail inválido", () => {
+    expect(primeiroErro({ ...diagnostico, email: "joao@" }, "email")).toBe("Informe um e-mail válido");
+  });
+  it("rejeita whatsapp curto no diagnóstico", () => {
+    expect(primeiroErro({ ...diagnostico, whatsapp: "1234" }, "whatsapp")).toBe(
+      "Informe um WhatsApp com DDD",
+    );
+  });
+  it("waitlist precisa só de e-mail e consentimento", () => {
+    expect(LeadSchema.safeParse({ tipo: "waitlist", email: "a@b.co", consentimento: true }).success).toBe(true);
+  });
+  it("contato exige mensagem", () => {
+    expect(
+      LeadSchema.safeParse({ tipo: "contato", nome: "Ana", email: "a@b.co", consentimento: true, mensagem: "" })
+        .success,
+    ).toBe(false);
+  });
+});
+
+describe("entregarLead", () => {
+  let dir: string;
+  const env = { ...process.env };
+  beforeEach(() => {
+    dir = mkdtempSync(path.join(tmpdir(), "leads-"));
+    delete process.env.GMAIL_USER;
+    delete process.env.GMAIL_APP_PASSWORD;
+  });
+  afterEach(() => {
+    rmSync(dir, { recursive: true, force: true });
+    process.env = { ...env };
+  });
+
+  it("sem credenciais Gmail grava arquivo", async () => {
+    const lead = LeadSchema.parse(diagnostico) as Lead;
+    const r = await entregarLead(lead, { dir });
+    expect(r.via).toBe("arquivo");
+    expect(readdirSync(dir)).toHaveLength(1);
+  });
+
+  it("arquivo do diagnóstico contém tipo e recomendação", async () => {
+    const lead = LeadSchema.parse(diagnostico) as Lead;
+    await entregarLead(lead, { dir });
+    const [f] = readdirSync(dir);
+    expect(f).toMatch(/-diagnostico\.json$/);
+    const salvo = JSON.parse(readFileSync(path.join(dir, f), "utf8"));
+    expect(salvo.tipo).toBe("diagnostico");
+    expect(salvo.recomendacao.pacote).toBe("entrar");
+    expect(salvo.recomendacao.sugerirConcierge).toBe(true);
+  });
+});
