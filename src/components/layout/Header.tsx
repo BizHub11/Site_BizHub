@@ -17,7 +17,9 @@ const links = [
 
 export function Header() {
   const pathname = usePathname();
-  const [aberto, setAberto] = useState(false);
+  // Menu aberto vale só para a rota em que foi aberto: navegar fecha automaticamente.
+  const [menuEm, setMenuEm] = useState<string | null>(null);
+  const aberto = menuEm === pathname;
   const [rolou, setRolou] = useState(false);
 
   useEffect(() => {
@@ -26,8 +28,6 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => setAberto(false), [pathname]);
 
   return (
     <header
@@ -65,7 +65,7 @@ export function Header() {
           className="ml-auto rounded-lg p-2 text-ink lg:hidden"
           aria-label={aberto ? "Fechar menu" : "Abrir menu"}
           aria-expanded={aberto}
-          onClick={() => setAberto((v) => !v)}
+          onClick={() => setMenuEm(aberto ? null : pathname)}
         >
           {aberto ? <X size={24} /> : <Menu size={24} />}
         </button>
