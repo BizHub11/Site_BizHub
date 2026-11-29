@@ -1,10 +1,18 @@
 import Link from "next/link";
-import { ArrowRight, Calendar, Check, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowRight, Calendar, Check, MessageCircle, RotateCcw, Sparkles } from "lucide-react";
 import { formatUSD, getPacote, siteConfig, whatsappLink } from "@/config/site";
 import type { Recomendacao } from "@/lib/diagnostico/recomendar";
-import { ButtonLink } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 
-export function Resultado({ recomendacao, nome }: { recomendacao: Recomendacao; nome: string }) {
+export function Resultado({
+  recomendacao,
+  nome,
+  onRefazer,
+}: {
+  recomendacao: Recomendacao;
+  nome: string;
+  onRefazer: () => void;
+}) {
   const pacote = getPacote(recomendacao.pacote);
   const primeiroNome = nome.trim().split(/\s+/)[0];
   return (
@@ -64,7 +72,17 @@ export function Resultado({ recomendacao, nome }: { recomendacao: Recomendacao; 
         </div>
       )}
 
-      <p className="mt-10 text-sm text-muted">
+      <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-navy-700 bg-navy-800/50 p-6 sm:flex-row sm:items-center">
+        <div className="flex-1">
+          <p className="font-semibold text-white">Quer explorar outros cenários?</p>
+          <p className="mt-1 text-sm text-muted">Refaça o diagnóstico com outras respostas. Seus dados de contato ficam salvos.</p>
+        </div>
+        <Button type="button" variante="secundario" onClick={onRefazer}>
+          <RotateCcw size={16} /> Refazer diagnóstico
+        </Button>
+      </div>
+
+      <p className="mt-8 text-sm text-muted">
         Recebemos suas respostas e um especialista vai falar com você em breve. Quer comparar todos os pacotes?{" "}
         <Link href="/pacotes" className="text-brand hover:underline">
           Ver pacotes

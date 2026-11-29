@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Wizard } from "@/components/diagnostico/Wizard";
+import { Diagnostico } from "@/components/diagnostico/Wizard";
 
 export const metadata: Metadata = {
   title: "Diagnóstico gratuito",
@@ -14,7 +14,7 @@ export default function DiagnosticoPage() {
       <div className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[46rem] -translate-x-1/2 rounded-full bg-brand/15 blur-3xl" />
       <div className="relative">
         <Suspense fallback={<div className="mx-auto h-96 max-w-2xl animate-pulse rounded-3xl bg-navy-800/50" />}>
-          <Wizard />
+          <Diagnostico />
         </Suspense>
       </div>
     </section>

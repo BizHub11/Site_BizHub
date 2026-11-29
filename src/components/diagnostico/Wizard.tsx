@@ -14,17 +14,64 @@ import { Resultado } from "./Resultado";
 
 const TOTAL = perguntas.length + 1; // 7 perguntas + contato
 type Parcial = Partial<Omit<Respostas, "servicos">> & { servicos: string[] };
-type Contato = { nome: string; empresa: string; email: string; whatsapp: string; consentimento: boolean };
+export type Contato = { nome: string; empresa: string; email: string; whatsapp: string; consentimento: boolean };
 
-export function Wizard() {
+const CONTATO_VAZIO: Contato = { nome: "", empresa: "", email: "", whatsapp: "", consentimento: false };
+
+
+
+/** Envolve o Wizard: cada nova rodada remonta tudo do zero, mantendo só os dados de contato. */
+export function Diagnostico() {
   const params = useSearchParams();
-  const estagioInicial = perguntas[0].opcoes.some((o) => o.valor === params.get("estagio"))
+  const estagioUrl = perguntas[0].opcoes.some((o) => o.valor === params.get("estagio"))
     ? (params.get("estagio") as Respostas["estagio"])
     : undefined;
+  const [rodada, setRodada] = useState(0);
+  const [contatoSalvo, setContatoSalvo] = useState<Contato>(CONTATO_VAZIO);
+
+  // Um link para /diagnostico (menu, rodapé, CTAs) estando já nesta página não remonta nada.
+  // Captura esses cliques e recomeça o diagnóstico.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element | null)?.closest?.("a[href]");
+      if (!link) return;
+      const url = new URL((link as HTMLAnchorElement).href, window.location.href);
+      if (url.origin === window.location.origin && url.pathname === "/diagnostico") {
+        setRodada((r) => r + 1);
+        window.scrollTo({ top: 0 });
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
+  return (
+    <Wizard
+      key={rodada}
+      estagioInicial={rodada === 0 ? estagioUrl : undefined}
+      contatoInicial={contatoSalvo}
+      onRefazer={(c) => {
+        setContatoSalvo(c);
+        setRodada((r) => r + 1);
+        window.scrollTo({ top: 0 });
+      }}
+    />
+  );
+}
+
+function Wizard({
+  estagioInicial,
+  contatoInicial,
+  onRefazer,
+}: {
+  estagioInicial?: Respostas["estagio"];
+  contatoInicial: Contato;
+  onRefazer: (contato: Contato) => void;
+}) {
 
   const [passo, setPasso] = useState(estagioInicial ? 1 : 0);
   const [respostas, setRespostas] = useState<Parcial>({ estagio: estagioInicial, servicos: [] });
-  const [contato, setContato] = useState<Contato>({ nome: "", empresa: "", email: "", whatsapp: "", consentimento: false });
+  const [contato, setContato] = useState<Contato>(contatoInicial);
   const [errosLocais, setErrosLocais] = useState<Record<string, string>>({});
   const [resultado, setResultado] = useState<Recomendacao | null>(null);
   const { enviar, status, erros: errosServidor } = useLeadSubmit();
@@ -33,7 +80,7 @@ export function Wizard() {
     if (resultado) window.scrollTo({ top: 0 });
   }, [resultado]);
 
-  if (resultado) return <Resultado recomendacao={resultado} nome={contato.nome} />;
+  if (resultado) return <Resultado recomendacao={resultado} nome={contato.nome} onRefazer={() => onRefazer(contato)} />;
 
   const pergunta = perguntas[passo];
   const erros = { ...errosServidor, ...errosLocais };
