@@ -36,7 +36,7 @@ export function Hero() {
               ["3 min", "Para o seu diagnóstico"],
             ].map(([n, t]) => (
               <div key={n}>
-                <dt className="font-display text-xl font-bold text-white">{n}</dt>
+                <dt className="whitespace-nowrap font-display text-lg font-bold text-white sm:text-xl">{n}</dt>
                 <dd className="mt-1 text-xs leading-snug text-muted">{t}</dd>
               </div>
             ))}
