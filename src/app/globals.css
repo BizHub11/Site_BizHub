@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Direção A — Executivo escuro */
+@theme {
+  --color-navy-950: #0a0f1c;
+  --color-navy-900: #0e1424;
+  --color-navy-800: #161e33;
+  --color-navy-700: #26304a;
+  --color-navy-600: #3a4566;
+  --color-ink: #e9ecf3;
+  --color-muted: #9aa3b8;
+  --color-brand: #f07a12;
+  --color-brand-light: #f79a3e;
+  --color-brand-dark: #b8520a;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-navy-900);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-brand);
+  color: white;
+}
+
+@layer components {
+  .text-gradient-brand {
+    background: linear-gradient(120deg, var(--color-brand-light), var(--color-brand) 45%, var(--color-brand-dark));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-brand);
+  }
+}
