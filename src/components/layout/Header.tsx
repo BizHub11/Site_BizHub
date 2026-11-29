@@ -55,9 +55,11 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <ButtonLink href="/diagnostico" className="hidden !px-4 !py-2.5 lg:inline-flex">
-          Fazer diagnóstico
-        </ButtonLink>
+        <div className="hidden lg:block">
+          <ButtonLink href="/diagnostico" className="!px-4 !py-2.5">
+            Fazer diagnóstico
+          </ButtonLink>
+        </div>
         <button
           type="button"
           className="ml-auto rounded-lg p-2 text-ink lg:hidden"
