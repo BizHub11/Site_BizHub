@@ -15,12 +15,13 @@ const comparativo: { item: string; em: ("explorar" | "entrar" | "operar")[] }[] 
   { item: "Estudo de mercado e concorrência", em: ["explorar", "entrar", "operar"] },
   { item: "Análise de viabilidade técnica, financeira e geográfica", em: ["explorar", "entrar", "operar"] },
   { item: "Roadmap de internacionalização", em: ["explorar", "entrar", "operar"] },
-  { item: "Plano de Negócios Internacional", em: ["entrar", "operar"] },
+  { item: "Business Plan (Plano de Negócios Internacional)", em: ["entrar", "operar"] },
   { item: "SWOT, PESTEL e estratégia de entrada", em: ["entrar", "operar"] },
   { item: "Go-to-market: canais, precificação e lançamento", em: ["entrar", "operar"] },
   { item: "Recomendação de estrutura societária e tributária", em: ["entrar", "operar"] },
-  { item: "Planejamento tributário e compliance regulatório", em: ["operar"] },
-  { item: "Abertura da empresa, EIN e conta bancária", em: ["operar"] },
+  { item: "Planejamento tributário e societário (com parceiros*)", em: ["operar"] },
+  { item: "Compliance regulatório: licenças, certificações e rotulagem", em: ["operar"] },
+  { item: "Abertura da empresa, EIN e conta bancária (com parceiros*)", em: ["operar"] },
   { item: "Plano operacional e logístico", em: ["operar"] },
   { item: "Busca de parceiros e distribuidores", em: ["operar"] },
   { item: "Suporte ao go-live com POPs e checklists", em: ["operar"] },
@@ -73,6 +74,10 @@ export default function PacotesPage() {
             </tbody>
           </table>
         </div>
+        <p className="mt-4 text-sm text-muted">
+          * A BizHub coordena contador e advogado parceiros. Os honorários e as taxas desses parceiros (contabilidade,
+          jurídico, taxas estaduais) são cobrados à parte, diretamente por eles.
+        </p>
         <div className="mt-12 flex flex-col items-start gap-4 rounded-2xl border border-navy-700 bg-navy-800/60 p-8 sm:flex-row sm:items-center">
           <div className="flex-1">
             <p className="font-display text-xl font-semibold text-white">Não sabe qual escolher?</p>

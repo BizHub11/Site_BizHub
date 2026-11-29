@@ -31,4 +31,10 @@ describe("siteConfig", () => {
   it("razão social é a LLC", () => {
     expect(siteConfig.brand.razaoSocial).toBe("BizHub Global Intelligence LLC");
   });
+
+  it("Operar deixa claro que honorários de parceiros são à parte", () => {
+    const operar = siteConfig.pacotes.find((p) => p.id === "operar")!;
+    expect(operar.observacao).toMatch(/parceiros.*à parte/i);
+    expect(operar.inclui.join(" ")).toMatch(/parceir/);
+  });
 });

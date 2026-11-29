@@ -35,6 +35,7 @@ export function Resultado({ recomendacao, nome }: { recomendacao: Recomendacao; 
             </li>
           ))}
         </ul>
+        {pacote.observacao && <p className="mt-6 text-xs leading-relaxed text-muted">* {pacote.observacao}</p>}
         <div className="mt-8 flex flex-wrap gap-3">
           <ButtonLink href={siteConfig.contato.agendaUrl} externo>
             <Calendar size={18} /> Agendar conversa

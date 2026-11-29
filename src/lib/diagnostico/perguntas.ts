@@ -85,9 +85,9 @@ export const perguntas: Pergunta[] = [
     tipo: "multipla",
     opcoes: [
       { valor: "estudo-mercado", rotulo: "Estudo de mercado e viabilidade" },
-      { valor: "plano-negocios", rotulo: "Plano de negócios internacional" },
-      { valor: "registro-empresa", rotulo: "Registro de empresa e estrutura jurídica" },
-      { valor: "fiscal-contabil", rotulo: "Apoio fiscal e contábil" },
+      { valor: "plano-negocios", rotulo: "Business Plan (Plano de Negócios Internacional)" },
+      { valor: "registro-empresa", rotulo: "Abertura da empresa nos EUA (com contador/advogado parceiro)" },
+      { valor: "fiscal-contabil", rotulo: "Contabilidade e planejamento tributário (com parceiro)" },
       { valor: "parceiros", rotulo: "Busca de parceiros, clientes e distribuidores" },
       { valor: "digital", rotulo: "Estruturação digital (site, canais, marketing)" },
       { valor: "concierge", rotulo: "Concierge de chegada (moradia, saúde, banco, celular)" },

@@ -60,6 +60,11 @@ describe("perguntas", () => {
     expect(perguntas.filter((p) => p.tipo === "multipla").map((p) => p.id)).toEqual(["servicos"]);
     expect(perguntas.at(-1)!.opcoes.map((o) => o.valor)).toContain("concierge");
   });
+  it("serviços usam Business Plan e sinalizam parceiros", () => {
+    const rotulos = perguntas.at(-1)!.opcoes.map((o) => o.rotulo);
+    expect(rotulos).toContain("Business Plan (Plano de Negócios Internacional)");
+    expect(rotulos.filter((r) => /parceiro\)$/.test(r))).toHaveLength(2);
+  });
   it("estágio usa os textos do Jotform", () => {
     expect(perguntas[0].opcoes.map((o) => o.rotulo)).toEqual([
       "Estou apenas explorando possibilidades",

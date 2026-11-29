@@ -37,6 +37,11 @@ export function PacoteCard({ pacote, detalhado = false }: { pacote: Pacote; deta
           </li>
         ))}
       </ul>
+      {pacote.observacao && (
+        <p className={`mt-6 border-t pt-4 text-xs leading-relaxed ${pacote.destaque ? "border-white/25 text-white/85" : "border-navy-700 text-muted"}`}>
+          * {pacote.observacao}
+        </p>
+      )}
       <ButtonLink
         href={`/contato?pacote=${pacote.id}`}
         variante={pacote.destaque ? "secundario" : "secundario"}

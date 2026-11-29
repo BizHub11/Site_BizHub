@@ -14,6 +14,8 @@ export type Pacote = {
   inclui: string[];
   prazo: string;
   destaque?: boolean;
+  /** Nota exibida no card, por exemplo sobre custos de parceiros. */
+  observacao?: string;
 };
 
 export type ServicoConcierge = {
@@ -63,7 +65,7 @@ export const siteConfig = {
       paraQuem: "Para quem já decidiu e precisa de um plano sólido para entrar no mercado.",
       inclui: [
         "Tudo do pacote Explorar",
-        "Plano de Negócios Internacional (Business Plan)",
+        "Business Plan (Plano de Negócios Internacional)",
         "Análise SWOT e PESTEL para os EUA",
         "Estratégia de entrada, posicionamento e precificação",
         "Plano de go-to-market: canais, público-alvo e lançamento",
@@ -79,14 +81,17 @@ export const siteConfig = {
       paraQuem: "Para quem quer a operação americana de pé, com acompanhamento até o go-live.",
       inclui: [
         "Tudo do pacote Entrar",
-        "Planejamento tributário, societário e de compliance regulatório",
-        "Abertura da empresa: registro, EIN e conta bancária",
+        "Planejamento tributário e societário, coordenado com contador e advogado parceiros",
+        "Compliance regulatório: licenças, certificações e rotulagem",
+        "Abertura da empresa (registro, EIN e conta bancária) com parceiros",
         "Plano operacional e logístico (importação, 3PL, estoque)",
         "Busca e conexão com parceiros, distribuidores e fornecedores",
         "Suporte ao go-live com POPs e checklists de execução",
       ],
       prazo: "3 a 6 meses",
       destaque: true,
+      observacao:
+        "Honorários e taxas de parceiros (contabilidade, jurídico, taxas estaduais) são cobrados à parte, diretamente pelos parceiros.",
     },
   ] satisfies Pacote[],
   concierge: {

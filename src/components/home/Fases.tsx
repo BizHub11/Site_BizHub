@@ -11,7 +11,7 @@ export const fases = [
       "Visão, missão e posicionamento nos EUA",
       "Análise SWOT e PESTEL",
       "Mercados e públicos-alvo prioritários",
-      "Plano de Negócios Internacional",
+      "Business Plan (Plano de Negócios Internacional)",
     ],
   },
   {
@@ -20,7 +20,7 @@ export const fases = [
     nome: "Planejamento",
     pergunta: "Como vamos chegar lá?",
     itens: [
-      "Estrutura tributária e societária",
+      "Estrutura tributária e societária, com parceiros",
       "Compliance regulatório e adaptação do produto",
       "Marketing, canais e precificação",
       "Plano operacional e logístico",
@@ -32,7 +32,7 @@ export const fases = [
     nome: "Execução",
     pergunta: "O que fazemos hoje, amanhã e na próxima semana?",
     itens: [
-      "Abertura da empresa, EIN e conta bancária",
+      "Abertura da empresa com contador parceiro",
       "Busca de parceiros e distribuidores",
       "POPs, checklists e rotinas de compliance",
       "Suporte ao go-live",

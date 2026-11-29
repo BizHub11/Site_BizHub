@@ -20,7 +20,8 @@ export default function TermosPage() {
       <h2>Preços</h2>
       <p>
         Os valores divulgados são preços de entrada (&quot;a partir de&quot;), em dólares americanos. O valor final
-        depende do escopo e é formalizado em proposta comercial.
+        depende do escopo e é formalizado em proposta comercial. Serviços executados por parceiros, como
+        contabilidade, assessoria jurídica e taxas governamentais, são cobrados à parte, diretamente pelos parceiros.
       </p>
       <h2>Propriedade intelectual</h2>
       <p>Marcas, textos e materiais deste site pertencem à BizHub e não podem ser reproduzidos sem autorização.</p>
