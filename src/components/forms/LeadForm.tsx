@@ -48,8 +48,9 @@ export function LeadForm({
       </div>
     );
 
-  async function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const site = (e.currentTarget.elements.namedItem("site") as HTMLInputElement | null)?.value;
     const l: Record<string, string> = {};
     const v = (k: string) => valores[k] ?? "";
     if (campos.includes("nome") && tipo !== "waitlist") {
@@ -71,6 +72,7 @@ export function LeadForm({
     const lead: Record<string, unknown> = { tipo, consentimento, email: v("email") };
     for (const c of campos) if (c !== "servicos" && v(c)) lead[c] = v(c);
     if (campos.includes("servicos")) lead.servicos = servicos;
+    if (site) lead.site = site;
     await enviar(lead);
   }
 
@@ -139,6 +141,7 @@ export function LeadForm({
         />
       )}
 
+      <input type="text" name="site" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <ConsentCheckbox
         checked={consentimento}
         onChange={(v) => {
@@ -148,7 +151,7 @@ export function LeadForm({
         erro={erros.consentimento}
       />
 
-      {status === "erro" && !Object.values(errosServidor).length && (
+      {status === "erro" && !Object.keys(errosServidor).some((k) => [...campos, "consentimento"].includes(k as CampoId)) && (
         <ErroEnvio whatsapp={whatsappLink("Olá! Tentei enviar uma mensagem pelo site da BizHub e tive um problema.")} />
       )}
 

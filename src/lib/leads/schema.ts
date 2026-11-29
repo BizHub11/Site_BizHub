@@ -1,33 +1,41 @@
 import { z } from "zod";
+import { siteConfig } from "@/config/site";
+import { valoresDe } from "@/lib/diagnostico/perguntas";
 
-const nome = z.string().trim().min(2, { error: "Informe seu nome" });
-const email = z.email({ error: "Informe um e-mail válido" });
+const invalida = { error: "Resposta inválida" };
+const opcao = (id: Parameters<typeof valoresDe>[0]) => z.enum(valoresDe(id), invalida);
+const idsConcierge = siteConfig.concierge.servicos.map((s) => s.id) as [string, ...string[]];
+
+const nome = z.string().trim().min(2, { error: "Informe seu nome" }).max(120, { error: "Nome muito longo" });
+const email = z.email({ error: "Informe um e-mail válido" }).max(254, { error: "Informe um e-mail válido" });
 const consentimento = z.literal(true, { error: "É preciso aceitar a política de privacidade" });
 const whatsapp = z
   .string()
   .trim()
+  .max(30, { error: "Informe um WhatsApp com DDD" })
   .refine((v) => v.replace(/\D/g, "").length >= 10, { error: "Informe um WhatsApp com DDD" });
 const whatsappOpcional = z
   .string()
   .trim()
+  .max(30, { error: "Informe um WhatsApp com DDD" })
   .optional()
   .refine((v) => !v || v.replace(/\D/g, "").length >= 10, { error: "Informe um WhatsApp com DDD" });
 
 const RespostasSchema = z.object({
-  estagio: z.enum(["explorando", "seis-meses", "imediato"]),
-  setor: z.string().min(1),
-  faturamento: z.string().min(1),
-  jaExporta: z.enum(["sim", "nao"]),
-  produtoAdaptado: z.enum(["sim", "parcial", "nao"]),
-  orcamento: z.enum(["sim", "parcial", "nao"]),
-  servicos: z.array(z.string()).min(1, { error: "Escolha ao menos um serviço" }),
+  estagio: z.enum(["explorando", "seis-meses", "imediato"], invalida),
+  setor: opcao("setor"),
+  faturamento: opcao("faturamento"),
+  jaExporta: z.enum(["sim", "nao"], invalida),
+  produtoAdaptado: z.enum(["sim", "parcial", "nao"], invalida),
+  orcamento: z.enum(["sim", "parcial", "nao"], invalida),
+  servicos: z.array(opcao("servicos")).min(1, { error: "Escolha ao menos um serviço" }).max(20),
 });
 
 export const LeadSchema = z.discriminatedUnion("tipo", [
   z.object({
     tipo: z.literal("diagnostico"),
     nome,
-    empresa: z.string().trim().optional(),
+    empresa: z.string().trim().max(120).optional(),
     email,
     whatsapp,
     consentimento,
@@ -38,7 +46,7 @@ export const LeadSchema = z.discriminatedUnion("tipo", [
     nome,
     email,
     whatsapp: whatsappOpcional,
-    mensagem: z.string().trim().min(5, { error: "Escreva sua mensagem" }),
+    mensagem: z.string().trim().min(5, { error: "Escreva sua mensagem" }).max(5000, { error: "Mensagem muito longa" }),
     consentimento,
   }),
   z.object({
@@ -46,14 +54,14 @@ export const LeadSchema = z.discriminatedUnion("tipo", [
     nome,
     email,
     whatsapp,
-    servicos: z.array(z.string()).min(1, { error: "Escolha ao menos um serviço" }),
-    chegada: z.string().trim().optional(),
-    mensagem: z.string().trim().optional(),
+    servicos: z.array(z.enum(idsConcierge, invalida)).min(1, { error: "Escolha ao menos um serviço" }).max(20),
+    chegada: z.string().trim().max(40).optional(),
+    mensagem: z.string().trim().max(5000, { error: "Mensagem muito longa" }).optional(),
     consentimento,
   }),
   z.object({
     tipo: z.literal("waitlist"),
-    nome: z.string().trim().optional(),
+    nome: z.string().trim().max(120).optional(),
     email,
     consentimento,
   }),

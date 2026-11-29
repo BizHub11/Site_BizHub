@@ -68,3 +68,27 @@ describe("perguntas", () => {
     ]);
   });
 });
+
+import { primeiraPendente } from "./perguntas";
+
+describe("primeiraPendente", () => {
+  it("aponta a primeira pergunta sem resposta", () => {
+    expect(primeiraPendente({ estagio: "imediato", servicos: [] })).toBe(1);
+  });
+  it("serviços vazio conta como pendente", () => {
+    expect(
+      primeiraPendente({
+        estagio: "imediato", setor: "tecnologia", faturamento: "2-5mi",
+        jaExporta: "sim", produtoAdaptado: "sim", orcamento: "sim", servicos: [],
+      }),
+    ).toBe(6);
+  });
+  it("tudo respondido → null", () => {
+    expect(
+      primeiraPendente({
+        estagio: "imediato", setor: "tecnologia", faturamento: "2-5mi",
+        jaExporta: "sim", produtoAdaptado: "sim", orcamento: "sim", servicos: ["digital"],
+      }),
+    ).toBeNull();
+  });
+});

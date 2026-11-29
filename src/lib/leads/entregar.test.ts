@@ -49,6 +49,28 @@ describe("LeadSchema", () => {
   it("waitlist precisa só de e-mail e consentimento", () => {
     expect(LeadSchema.safeParse({ tipo: "waitlist", email: "a@b.co", consentimento: true }).success).toBe(true);
   });
+  it("rejeita setor fora das opções, em português", () => {
+    const r = LeadSchema.safeParse({ ...diagnostico, respostas: { ...diagnostico.respostas, setor: "<script>" } });
+    expect(r.success).toBe(false);
+    expect(r.error!.issues[0].message).toBe("Resposta inválida");
+  });
+  it("rejeita serviço desconhecido", () => {
+    expect(
+      LeadSchema.safeParse({ ...diagnostico, respostas: { ...diagnostico.respostas, servicos: ["x"] } }).success,
+    ).toBe(false);
+  });
+  it("limita o tamanho da mensagem", () => {
+    const lead = { tipo: "contato", nome: "Ana", email: "a@b.co", consentimento: true, mensagem: "a".repeat(5001) };
+    expect(LeadSchema.safeParse(lead).success).toBe(false);
+  });
+  it("limita o tamanho do nome", () => {
+    expect(LeadSchema.safeParse({ ...diagnostico, nome: "a".repeat(121) }).success).toBe(false);
+  });
+  it("rejeita serviço de concierge desconhecido", () => {
+    const lead = { tipo: "concierge", nome: "Ana", email: "a@b.co", whatsapp: "11999998888", consentimento: true, servicos: ["iate"] };
+    expect(LeadSchema.safeParse(lead).success).toBe(false);
+  });
+
   it("contato exige mensagem", () => {
     expect(
       LeadSchema.safeParse({ tipo: "contato", nome: "Ana", email: "a@b.co", consentimento: true, mensagem: "" })

@@ -98,3 +98,16 @@ export const perguntas: Pergunta[] = [
 export function rotuloDe(id: keyof Respostas, valor: string): string {
   return perguntas.find((p) => p.id === id)?.opcoes.find((o) => o.valor === valor)?.rotulo ?? valor;
 }
+
+export function valoresDe(id: keyof Respostas): [string, ...string[]] {
+  const vs = perguntas.find((p) => p.id === id)!.opcoes.map((o) => o.valor);
+  return vs as [string, ...string[]];
+}
+
+/** Índice da primeira pergunta sem resposta, ou null se todas foram respondidas. */
+export function primeiraPendente(r: Partial<Omit<Respostas, "servicos">> & { servicos: string[] }): number | null {
+  const i = perguntas.findIndex((p) =>
+    p.tipo === "multipla" ? r.servicos.length === 0 : !r[p.id as Exclude<keyof Respostas, "servicos">],
+  );
+  return i === -1 ? null : i;
+}

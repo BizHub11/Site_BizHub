@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
-import { perguntas } from "@/lib/diagnostico/perguntas";
+import { perguntas, primeiraPendente } from "@/lib/diagnostico/perguntas";
 import type { Recomendacao, Respostas } from "@/lib/diagnostico/recomendar";
 import { validar } from "@/lib/leads/validar";
 import { whatsappLink } from "@/config/site";
@@ -48,7 +48,9 @@ export function Wizard() {
       return;
     }
     setRespostas((r) => ({ ...r, [pergunta.id]: valor }));
-    setTimeout(() => setPasso((p) => Math.min(p + 1, TOTAL - 1)), 180);
+    // Avança só a partir do passo em que o clique aconteceu (evita pular perguntas com clique duplo).
+    const atual = passo;
+    setTimeout(() => setPasso((p) => (p === atual ? Math.min(p + 1, TOTAL - 1) : p)), 180);
   }
 
   const respondida = pergunta
@@ -57,8 +59,14 @@ export function Wizard() {
       : Boolean(respostas[pergunta.id as keyof Parcial])
     : true;
 
-  async function concluir(e: React.FormEvent) {
+  async function concluir(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const pendente = primeiraPendente(respostas);
+    if (pendente !== null) {
+      setPasso(pendente);
+      return;
+    }
+    const site = (e.currentTarget.elements.namedItem("site") as HTMLInputElement | null)?.value;
     const locais: Record<string, string> = {};
     const n = validar.nome(contato.nome);
     const m = validar.email(contato.email);
@@ -70,7 +78,7 @@ export function Wizard() {
     setErrosLocais(locais);
     if (Object.keys(locais).length) return;
 
-    const resp = await enviar({ tipo: "diagnostico", ...contato, respostas });
+    const resp = await enviar({ tipo: "diagnostico", ...contato, respostas, ...(site ? { site } : {}) });
     if (resp?.recomendacao) {
       setResultado(resp.recomendacao);
     }
@@ -154,7 +162,8 @@ export function Wizard() {
               }}
               erro={erros.consentimento}
             />
-            {status === "erro" && !Object.values(errosServidor).length && (
+            <input type="text" name="site" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+            {status === "erro" && !Object.keys(errosServidor).some((k) => ["nome", "email", "whatsapp", "consentimento"].includes(k)) && (
               <ErroEnvio whatsapp={whatsappLink("Olá! Tentei fazer o diagnóstico no site da BizHub e tive um problema.")} />
             )}
           </form>
@@ -171,7 +180,7 @@ export function Wizard() {
             <ArrowLeft size={18} /> Voltar
           </Button>
           {pergunta ? (
-            <Button type="button" onClick={() => setPasso((p) => p + 1)} disabled={!respondida}>
+            <Button type="button" onClick={() => { const atual = passo; setPasso((p) => (p === atual ? p + 1 : p)); }} disabled={!respondida}>
               Continuar <ArrowRight size={18} />
             </Button>
           ) : (

@@ -106,7 +106,7 @@ Imóveis (moradia e ponto comercial), planos de saúde, planos de celular, abert
 
 ### 5.5 Leads, contato e conformidade (decisões do construtor, marcadas para revisão)
 - **Destino dos leads:** o diagnóstico, o /contato, o pedido de concierge e a lista de espera de /apps vão todos para o mesmo e-mail da BizHub, cada um com um assunto diferente. A v1 não tem banco de dados nem CRM; isso pode entrar depois (por exemplo, HubSpot ou RD Station).
-- **Concierge:** a página /concierge tem um formulário próprio e curto, para o visitante dizer quais serviços quer e quando chega. Não mostra preço; é tudo sob consulta.
+- **Concierge:** a página /concierge tem um formulário próprio e curto, para o visitante dizer quais serviços quer e quando chega. Mostra o preço de entrada ("a partir de US$ 490 por serviço", decisão do usuário em 2026-11-29); o valor final vem em proposta.
 - **LGPD:** os formulários têm uma caixa de consentimento. O site ganha as páginas `/privacidade` e `/termos`, com texto provisório que deve passar por revisão jurídica antes de o site ir ao ar.
 - **/sobre:** na v1 fala só da metodologia e da proposta. A equipe e os cases (por exemplo, Condumax e Upsix) ficam como espaço reservado, até haver material aprovado.
 - **Analytics:** fica fora da v1, mas a estrutura deve permitir adicionar depois.
