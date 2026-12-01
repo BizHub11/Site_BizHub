@@ -33,13 +33,6 @@ const diferenciais = [
   },
 ];
 
-const trajetoria = [
-  { valor: "20+ anos", texto: "em desenvolvimento de negócios, expansão de mercados e consultoria estratégica" },
-  { valor: "16 meses", texto: "para o retorno do investimento em uma startup de biotecnologia, em setor regulado" },
-  { valor: "5 unidades", texto: "franqueadas abertas em 12 meses na expansão de uma rede imobiliária regional" },
-  { valor: "+25%", texto: "de crescimento anual com aquisição e renovação estratégica de contratos" },
-];
-
 const formacao = [
   { icone: GraduationCap, texto: "MBA em Marketing Internacional — Ohio University e Fundação Getulio Vargas (FGV)" },
   { icone: GraduationCap, texto: "Administração com ênfase em Comércio Exterior" },
@@ -108,6 +101,11 @@ export default function SobrePage() {
               comércio internacional.
             </p>
             <p>
+              Na linha de frente comercial, liderou um crescimento anual acima de 25% com a conquista e a renovação de
+              contratos estratégicos, aumentou em 20% a taxa de sucesso em licitações públicas e privadas e participou da
+              expansão de uma rede imobiliária que abriu 5 unidades franqueadas em 12 meses.
+            </p>
+            <p>
               Antes de fundar a BizHub, estruturou e executou estratégias de entrada no mercado americano para empresas
               brasileiras, atuando entre Orlando, na Flórida, e o interior de São Paulo. Dessa experiência nasceu a
               metodologia da BizHub, que reúne pesquisa de mercado, estudos de viabilidade e plano de execução em um só
@@ -121,16 +119,6 @@ export default function SobrePage() {
             </p>
           </div>
         </div>
-
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {trajetoria.map((t) => (
-            <div key={t.valor} className="rounded-2xl border border-navy-700 bg-navy-900/60 p-6">
-              <p className="whitespace-nowrap font-display text-3xl font-bold text-gradient-brand">{t.valor}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{t.texto}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-4 text-xs text-muted/80">Resultados da trajetória profissional do fundador.</p>
 
         <div className="mt-12 text-center">
           <ButtonLink href="/diagnostico">

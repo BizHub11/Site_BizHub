@@ -43,5 +43,5 @@ Site da consultoria de internacionalização Brasil → EUA. Publicado na **Verc
 
 ## Pendências conhecidas
 
-- Cases de clientes na página Sobre (seção do fundador pronta, com foto em `public/equipe/`; números da seção são da carreira do fundador, não de clientes). Privacidade e Termos foram redigidos (1º/12/2026) sem a LLC; revisar com advogado e incluir a LLC quando for registrada.
+- Cases de clientes na página Sobre (seção do fundador pronta, com foto em `public/equipe/`; números da carreira ficam no próprio texto, sem cartões soltos). Privacidade e Termos foram redigidos (1º/12/2026) sem a LLC; revisar com advogado e incluir a LLC quando for registrada.
 - Pequenos ajustes adiados: colisão de nome de arquivo de lead no mesmo milissegundo; e-mail com acento passa no cliente e falha no servidor; campo "mês de chegada" vira texto livre no Firefox/Safari.
