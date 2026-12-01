@@ -1,6 +1,6 @@
 # Site BizHub Business Intelligence
 
-Site da consultoria de internacionalização Brasil → EUA. Versão 1 roda **apenas localmente** (sem hospedagem/domínio por decisão do dono).
+Site da consultoria de internacionalização Brasil → EUA. Publicado na **Vercel** (projeto `site-bizhub`, time `bizhubs-projects`) a partir do GitHub `BizHub11/Site_BizHub`: todo push em `main` vai para produção. Domínio **bizhub.com.br** (registrado na Hostinger, DNS apontado para a Vercel); `www` redireciona para o domínio raiz.
 
 @AGENTS.md
 
@@ -15,7 +15,7 @@ Site da consultoria de internacionalização Brasil → EUA. Versão 1 roda **ap
 - **Preços, contatos, link do Google Agenda, textos dos pacotes e do concierge:** `src/config/site.ts` (fonte única — não duplicar em componentes).
 - **Perguntas do diagnóstico:** `src/lib/diagnostico/perguntas.ts`. **Regra de indicação do pacote:** `src/lib/diagnostico/recomendar.ts`.
 - **Validação dos formulários:** servidor em `src/lib/leads/schema.ts` (zod), cliente em `src/lib/leads/validar.ts` — mensagens iguais, em PT.
-- **Envio de leads:** `src/lib/leads/entregar.ts` → Gmail SMTP se `.env.local` tiver `GMAIL_USER` + `GMAIL_APP_PASSWORD`; senão grava em `leads/*.json`. Se o Gmail falhar, guarda cópia em arquivo.
+- **Envio de leads:** `src/lib/leads/entregar.ts` → Gmail SMTP se `.env.local` tiver `GMAIL_USER` + `GMAIL_APP_PASSWORD`; senão grava em `leads/*.json`. Se o Gmail falhar, guarda cópia em arquivo; na Vercel (disco somente leitura) o lead completo vai para os logs. Na Vercel as variáveis ficam em Settings → Environment Variables (`GMAIL_APP_PASSWORD` é cadastrada pelo dono, nunca pelo Claude).
 - Spec: `docs/superpowers/specs/2026-11-29-bizhub-site-design.md` · Plano: `docs/superpowers/plans/2026-11-29-bizhub-site-v1.md`
 
 ## Decisões de negócio (não reverter sem o dono pedir)

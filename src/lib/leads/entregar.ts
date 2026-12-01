@@ -79,10 +79,22 @@ async function salvarArquivo(registro: LeadRegistrado, dir: string, sufixo = "")
   return arquivo;
 }
 
+/** Grava o lead em arquivo; na Vercel (disco somente leitura) registra o lead completo no log. */
+async function guardar(registro: LeadRegistrado, dir: string, sufixo: string, motivo: string) {
+  try {
+    const arquivo = await salvarArquivo(registro, dir, sufixo);
+    console.info(`[leads] ${motivo}; ${TITULOS[registro.tipo]} salvo em ${arquivo}`);
+    return "arquivo" as const;
+  } catch {
+    console.error(`[leads] ${motivo}; lead completo: ${JSON.stringify(registro)}`);
+    return "log" as const;
+  }
+}
+
 export async function entregarLead(
   lead: Lead,
   opts: { dir?: string; transporte?: Transporte } = {},
-): Promise<{ via: "email" | "arquivo"; registro: LeadRegistrado }> {
+): Promise<{ via: "email" | "arquivo" | "log"; registro: LeadRegistrado }> {
   const registro = registrar(lead);
   const dir = opts.dir ?? path.join(process.cwd(), "leads");
   const { GMAIL_USER, GMAIL_APP_PASSWORD, LEADS_TO } = process.env;
@@ -103,19 +115,12 @@ export async function entregarLead(
       });
     } catch (err) {
       // Nenhum lead se perde: guarda uma cópia antes de reportar a falha.
-      // Na Vercel o disco é somente leitura, então a cópia vai para o log.
-      try {
-        const arquivo = await salvarArquivo(registro, dir, "-falha-email");
-        console.error(`[leads] e-mail falhou; cópia salva em ${arquivo}`);
-      } catch {
-        console.error(`[leads] e-mail falhou; lead completo: ${JSON.stringify(registro)}`);
-      }
+      await guardar(registro, dir, "-falha-email", "e-mail falhou");
       throw err;
     }
     return { via: "email", registro };
   }
 
-  const arquivo = await salvarArquivo(registro, dir);
-  console.info(`[leads] ${TITULOS[registro.tipo]} salvo em ${arquivo}`);
-  return { via: "arquivo", registro };
+  const via = await guardar(registro, dir, "", "sem Gmail configurado");
+  return { via, registro };
 }

@@ -122,6 +122,18 @@ describe("entregarLead", () => {
     expect(erros.join("\n")).toContain(lead.email);
   });
 
+  it("sem Gmail e sem disco gravável, registra o lead no log sem falhar", async () => {
+    const lead = LeadSchema.parse(diagnostico) as Lead;
+    const bloqueado = path.join(dir, "arquivo-comum");
+    writeFileSync(bloqueado, "");
+    const erros: string[] = [];
+    const spy = vi.spyOn(console, "error").mockImplementation((...a) => { erros.push(a.join(" ")); });
+    const r = await entregarLead(lead, { dir: bloqueado });
+    spy.mockRestore();
+    expect(r.via).toBe("log");
+    expect(erros.join("\n")).toContain(lead.email);
+  });
+
   it("arquivo do diagnóstico contém tipo e recomendação", async () => {
     const lead = LeadSchema.parse(diagnostico) as Lead;
     await entregarLead(lead, { dir });
