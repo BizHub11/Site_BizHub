@@ -39,7 +39,7 @@ export const siteConfig = {
     whatsappExibicao: "+55 19 98331-2777",
     // Substitua pelo link da sua página de agendamento do Google Agenda
     // (Agenda → Criar → Agenda de horários → Compartilhar → link da página de reserva).
-    agendaUrl: "https://calendar.google.com/",
+    agendaUrl: "https://calendar.app.google/BaAkAsU518U3wWHY6",
     jotformUrl: "https://form.jotform.com/bizhubbi/avaliacao-de-viabilidade",
   },
   pacotes: [

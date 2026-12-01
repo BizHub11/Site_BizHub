@@ -41,7 +41,6 @@ Site da consultoria de internacionalização Brasil → EUA. Publicado na **Verc
 
 ## Pendências conhecidas
 
-- Link real da página de agendamento do Google Agenda (`agendaUrl` em `site.ts`).
 - Logo completo em PNG transparente (hoje: símbolo + "bizhub" em texto).
 - Equipe e cases na página Sobre. Privacidade e Termos foram redigidos (1º/12/2026) sem a LLC; revisar com advogado e incluir a LLC quando for registrada.
 - Pequenos ajustes adiados: colisão de nome de arquivo de lead no mesmo milissegundo; e-mail com acento passa no cliente e falha no servidor; campo "mês de chegada" vira texto livre no Firefox/Safari.
