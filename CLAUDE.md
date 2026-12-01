@@ -29,6 +29,8 @@ Site da consultoria de internacionalização Brasil → EUA. Publicado na **Verc
 - "Business Plan (Plano de Negócios Internacional)" é o nome usado para o plano de negócios.
 - Agendamento via **Google Agenda** (dono quer ficar no ecossistema Google: Gmail, Meet, Agenda).
 - Área de Apps/SaaS é "em breve" com lista de espera.
+- Vercel fica no plano **Hobby** por decisão do dono, até o site ganhar tração (não insistir no Pro).
+- Logo: `public/brand/logo-completo.png` (gerado sem fundo a partir de `BIZHUB/BizHub Holding Logos/Business Intelligence-3.png`, texto preto virou branco).
 
 ## Convenções
 
@@ -41,6 +43,5 @@ Site da consultoria de internacionalização Brasil → EUA. Publicado na **Verc
 
 ## Pendências conhecidas
 
-- Logo completo em PNG transparente (hoje: símbolo + "bizhub" em texto).
 - Equipe e cases na página Sobre. Privacidade e Termos foram redigidos (1º/12/2026) sem a LLC; revisar com advogado e incluir a LLC quando for registrada.
 - Pequenos ajustes adiados: colisão de nome de arquivo de lead no mesmo milissegundo; e-mail com acento passa no cliente e falha no servidor; campo "mês de chegada" vira texto livre no Firefox/Safari.
