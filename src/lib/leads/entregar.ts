@@ -103,8 +103,13 @@ export async function entregarLead(
       });
     } catch (err) {
       // Nenhum lead se perde: guarda uma cópia antes de reportar a falha.
-      const arquivo = await salvarArquivo(registro, dir, "-falha-email");
-      console.error(`[leads] e-mail falhou; cópia salva em ${arquivo}`);
+      // Na Vercel o disco é somente leitura, então a cópia vai para o log.
+      try {
+        const arquivo = await salvarArquivo(registro, dir, "-falha-email");
+        console.error(`[leads] e-mail falhou; cópia salva em ${arquivo}`);
+      } catch {
+        console.error(`[leads] e-mail falhou; lead completo: ${JSON.stringify(registro)}`);
+      }
       throw err;
     }
     return { via: "email", registro };

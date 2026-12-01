@@ -27,6 +27,7 @@ export type ServicoConcierge = {
 const WHATSAPP = "5519983312777";
 
 export const siteConfig = {
+  url: "https://bizhub.com.br",
   brand: {
     nome: "BizHub Business Intelligence",
     razaoSocial: "BizHub Global Intelligence LLC",

@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { LeadSchema, type Lead } from "./schema";
@@ -106,6 +106,20 @@ describe("entregarLead", () => {
     const falha = { sendMail: async () => { throw new Error("auth falhou"); } };
     await expect(entregarLead(lead, { dir, transporte: falha })).rejects.toThrow("auth falhou");
     expect(readdirSync(dir)).toHaveLength(1);
+  });
+
+  it("sem disco gravável (Vercel), e-mail falho registra o lead no log e propaga o erro", async () => {
+    process.env.GMAIL_USER = "x@exemplo.com";
+    process.env.GMAIL_APP_PASSWORD = "senha";
+    const lead = LeadSchema.parse(diagnostico) as Lead;
+    const falha = { sendMail: async () => { throw new Error("auth falhou"); } };
+    const bloqueado = path.join(dir, "arquivo-comum");
+    writeFileSync(bloqueado, "");
+    const erros: string[] = [];
+    const spy = vi.spyOn(console, "error").mockImplementation((...a) => { erros.push(a.join(" ")); });
+    await expect(entregarLead(lead, { dir: bloqueado, transporte: falha })).rejects.toThrow("auth falhou");
+    spy.mockRestore();
+    expect(erros.join("\n")).toContain(lead.email);
   });
 
   it("arquivo do diagnóstico contém tipo e recomendação", async () => {
