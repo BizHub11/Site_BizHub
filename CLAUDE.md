@@ -20,7 +20,8 @@ Site da consultoria de internacionalização Brasil → EUA. Publicado na **Verc
 
 ## Decisões de negócio (não reverter sem o dono pedir)
 
-- Nome no site: **BizHub Business Intelligence**. Razão social **BizHub Global Intelligence LLC** só no rodapé e páginas legais.
+- Nome no site: **BizHub Business Intelligence**, inclusive no rodapé e nas páginas legais. A **BizHub Global Intelligence LLC ainda não foi registrada** nos EUA: não citar a LLC no site até o dono avisar (há teste que garante).
+- E-mail de privacidade/LGPD: `bizhubinter@gmail.com` (`contato.emailPrivacidade`); o e-mail comercial continua em `contato.email`.
 - **Nada de imigração/vistos** no site (há teste que garante).
 - Pacotes: **Explorar** US$ 1.990 · **Entrar** US$ 5.900 · **Operar** US$ 12.900 (todos "a partir de"). Abaixo do mercado de propósito, para aquisição de clientes.
 - **Concierge é avulso** (a partir de US$ 490/serviço), nunca parte de pacote.
@@ -42,5 +43,5 @@ Site da consultoria de internacionalização Brasil → EUA. Publicado na **Verc
 
 - Link real da página de agendamento do Google Agenda (`agendaUrl` em `site.ts`).
 - Logo completo em PNG transparente (hoje: símbolo + "bizhub" em texto).
-- Equipe e cases na página Sobre; revisão jurídica de Privacidade e Termos.
+- Equipe e cases na página Sobre. Privacidade e Termos foram redigidos (1º/12/2026) sem a LLC; revisar com advogado e incluir a LLC quando for registrada.
 - Pequenos ajustes adiados: colisão de nome de arquivo de lead no mesmo milissegundo; e-mail com acento passa no cliente e falha no servidor; campo "mês de chegada" vira texto livre no Firefox/Safari.

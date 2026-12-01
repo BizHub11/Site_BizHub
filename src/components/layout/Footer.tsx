@@ -70,7 +70,7 @@ export function Footer() {
       </div>
       <div className="border-t border-navy-800">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-6 text-xs text-muted sm:flex-row sm:items-center sm:px-8">
-          <p>© 2026 {brand.razaoSocial}. Todos os direitos reservados.</p>
+          <p>© 2026 {brand.nome}. Todos os direitos reservados.</p>
           <div className="flex gap-5 sm:ml-auto">
             <Link href="/privacidade" className="hover:text-brand">Privacidade</Link>
             <Link href="/termos" className="hover:text-brand">Termos de uso</Link>

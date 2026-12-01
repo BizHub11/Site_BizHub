@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { formatUSD, siteConfig, whatsappLink } from "./site";
 
@@ -28,8 +29,22 @@ describe("siteConfig", () => {
     expect(JSON.stringify(siteConfig).toLowerCase()).not.toMatch(/visto|imigra/);
   });
 
-  it("razão social é a LLC", () => {
-    expect(siteConfig.brand.razaoSocial).toBe("BizHub Global Intelligence LLC");
+  it("enquanto a LLC não existe, o site usa só o nome comercial", () => {
+    const arquivos = [
+      "src/components/layout/Footer.tsx",
+      "src/app/privacidade/page.tsx",
+      "src/app/termos/page.tsx",
+    ].map((f) => readFileSync(f, "utf8"));
+    expect(JSON.stringify(siteConfig) + arquivos.join("")).not.toMatch(/LLC|razaoSocial/);
+  });
+
+  it("privacidade tem e-mail próprio e as páginas legais não são mais provisórias", () => {
+    expect(siteConfig.contato.emailPrivacidade).toBe("bizhubinter@gmail.com");
+    const legal = ["src/components/ui/TextoLegal.tsx", "src/app/privacidade/page.tsx", "src/app/termos/page.tsx"]
+      .map((f) => readFileSync(f, "utf8"))
+      .join("");
+    expect(legal).not.toMatch(/provisório/i);
+    expect(legal.toLowerCase()).not.toMatch(/\bvistos?\b|imigra/);
   });
 
   it("Operar deixa claro que honorários de parceiros são à parte", () => {

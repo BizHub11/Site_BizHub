@@ -30,11 +30,11 @@ export const siteConfig = {
   url: "https://bizhub.com.br",
   brand: {
     nome: "BizHub Business Intelligence",
-    razaoSocial: "BizHub Global Intelligence LLC",
     slogan: "Internacionalização Brasil → EUA com dados, não com palpites.",
   },
   contato: {
     email: "bruno.ortolan@gmail.com",
+    emailPrivacidade: "bizhubinter@gmail.com",
     whatsapp: WHATSAPP,
     whatsappExibicao: "+55 19 98331-2777",
     // Substitua pelo link da sua página de agendamento do Google Agenda
