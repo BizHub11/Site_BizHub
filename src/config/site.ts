@@ -33,7 +33,7 @@ export const siteConfig = {
     slogan: "Internacionalização Brasil → EUA com dados, não com palpites.",
   },
   contato: {
-    email: "bruno.ortolan@gmail.com",
+    email: "contato@bizhub.com.br",
     emailPrivacidade: "bizhubinter@gmail.com",
     whatsapp: WHATSAPP,
     whatsappExibicao: "+55 19 98331-2777",

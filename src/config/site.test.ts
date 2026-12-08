@@ -25,6 +25,10 @@ describe("siteConfig", () => {
     expect(whatsappLink()).toBe("https://wa.me/5519983312777");
   });
 
+  it("e-mail comercial do site é o do domínio", () => {
+    expect(siteConfig.contato.email).toBe("contato@bizhub.com.br");
+  });
+
   it("agendamento aponta para a página de horários do Google Agenda", () => {
     expect(siteConfig.contato.agendaUrl).toBe("https://calendar.app.google/BaAkAsU518U3wWHY6");
   });

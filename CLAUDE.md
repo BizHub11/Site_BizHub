@@ -21,7 +21,7 @@ Site da consultoria de internacionalização Brasil → EUA. Publicado na **Verc
 ## Decisões de negócio (não reverter sem o dono pedir)
 
 - Nome no site: **BizHub Business Intelligence**, inclusive no rodapé e nas páginas legais. A **BizHub Global Intelligence LLC ainda não foi registrada** nos EUA: não citar a LLC no site até o dono avisar (há teste que garante).
-- E-mail de privacidade/LGPD: `bizhubinter@gmail.com` (`contato.emailPrivacidade`); o e-mail comercial continua em `contato.email`.
+- E-mail de privacidade/LGPD: `bizhubinter@gmail.com` (`contato.emailPrivacidade`); o e-mail comercial do site e destino dos formulários é **contato@bizhub.com.br** (`contato.email` + variável `LEADS_TO`, local e na Vercel; caixa no Hostinger Email). O envio continua saindo pelo Gmail `GMAIL_USER`.
 - **Nada de imigração/vistos** no site (há teste que garante).
 - Pacotes: **Explorar** US$ 1.990 · **Entrar** US$ 5.900 · **Operar** US$ 12.900 (todos "a partir de"). Abaixo do mercado de propósito, para aquisição de clientes.
 - **Concierge é avulso** (a partir de US$ 490/serviço), nunca parte de pacote.
